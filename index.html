@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI错题解析系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            padding: 40px 20px;
+        }
+        .box {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 36px;
+            box-shadow: 0 2px 12px #e2e8f0;
+        }
+        h1 {
+            text-align: center;
+            color: #2563eb;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+        .row-top {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        select {
+            padding: 10px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 16px;
+            min-width: 140px;
+        }
+        textarea {
+            width: 100%;
+            height: 180px;
+            padding: 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 16px;
+            resize: none;
+            margin-bottom: 20px;
+        }
+        button {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover {
+            background-color: #1d4ed8;
+        }
+        .result-area {
+            margin-top: 24px;
+            background: #f3f4f6;
+            padding: 20px;
+            border-radius: 12px;
+            min-height: 220px;
+            white-space: pre-wrap;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>📚 AI错题解析系统</h1>
+        <div class="row-top">
+            <select id="subject">
+                <option value="math">数学</option>
+                <option value="english">英语</option>
+                <option value="chinese">语文</option>
+                <option value="physics">物理</option>
+                <option value="chemistry">化学</option>
+            </select>
+            <select id="level">
+                <option value="simple">基础解析</option>
+                <option value="detail" selected>详细解析</option>
+                <option value="high">拓展拔高</option>
+            </select>
+        </div>
+        <textarea id="inputQ" placeholder="请粘贴你的错题内容..."></textarea>
+        <button onclick="runAnalyze()">开始解析</button>
+        <div class="result-area" id="resBox">等待解析结果...</div>
+    </div>
+
+    <script>
+        async function runAnalyze() {
+            const q = document.getElementById("inputQ").value.trim();
+            const sub = document.getElementById("subject").value;
+            const lv = document.getElementById("level").value;
+            const resBox = document.getElementById("resBox");
+            if (!q) {
+                resBox.innerText = "请输入错题内容！";
+                return;
+            }
+            resBox.innerText = "正在解析中，请稍候...";
+
+            // 构造AI提示词
+            let prompt = "";
+            const subMap = {
+                math: "数学老师，讲解错题：错误点、运算逻辑、正确步骤、配套同类变式题、得分踩分点",
+                english: "英语老师，分析语法错误、正确句式、单词辨析、记忆口诀",
+                chinese: "语文老师，解析病句/阅读/作文错题，点明考点与修改方案",
+                physics: "物理老师，拆解公式、受力/电路逻辑、易错陷阱",
+                chemistry: "化学老师，方程式、反应原理、易错概念区分"
+            }
+            const lvMap = {
+                simple: "简洁简短回答，只讲核心",
+                detail: "完整详细分步讲解",
+                high: "深度拓展，补充延伸知识点、易混对比"
+            }
+            prompt = `你是专业${subMap[sub]}，要求${lvMap[lv]}，题目：${q}`;
+
+            // 本地模拟（如需真实AI联网，后续可对接第三方接口）
+            resBox.innerText = `【AI错题解析报告】\n需求指令：${prompt}\n\n当前为静态演示版，接入在线AI接口后可生成真实解析内容。`;
+        }
+    </script>
+</body>
+</html>
